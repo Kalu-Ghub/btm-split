@@ -1,0 +1,21 @@
+{
+  "name": "BTM SPLIT — Bodybuilding Tracker",
+  "short_name": "BTM Split",
+  "description": "Carnet d'entraînement du Batman split : programme modifiable, saisie charge et répétitions par série, rappel de la dernière charge, tonnage et progression.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "btm-split",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C0C0C",
+  "theme_color": "#0C0C0C",
+  "categories": ["fitness", "health", "sports", "productivity"],
+  "icons": [
+    { "src": "./icons/favicon-64.png",       "sizes": "64x64",   "type": "image/png" },
+    { "src": "./icons/icon-192.png",         "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png",         "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512-maskable.png","sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTM SPLIT — Installation pas à pas</title>
+<style>
+:root{
+  --black:#0C0C0C; --surf:#141414; --surf2:#1C1C1C; --surf3:#232323;
+  --gotham:#333333; --stealth:#666666;
+  --yellow:#FDE311; --white:#FFFFFF; --ink2:#B3B3B3; --ink3:#8A8A8A;
+  --good:#5BD75B; --bad:#FF6B6B;
+  --f-disp:"Avenir Next Condensed","HelveticaNeue-CondensedBold","Arial Narrow",Impact,system-ui,sans-serif;
+  --f-body:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--black);color:var(--white);font:15px/1.6 var(--f-body);
+  padding:0 0 70px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+
+header{border-bottom:1px solid var(--gotham);margin-bottom:8px;position:relative}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:30%;background:var(--yellow)}
+.hin{max-width:820px;margin:0 auto;padding:26px 18px 20px;display:flex;align-items:center;gap:13px}
+.hin h1{font:700 24px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.05em;margin:0}
+.hin h1 i{font-style:normal;color:var(--yellow)}
+.hin .sub{font-size:13px;color:var(--stealth);margin-top:6px}
+
+h2{font:700 13px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.14em;
+  color:var(--ink3);margin:38px 0 12px}
+h2 em{font-style:normal;color:var(--yellow)}
+
+.intro{background:var(--surf);border:1px solid var(--gotham);border-left:3px solid var(--yellow);
+  border-radius:10px;padding:15px 17px;font-size:14px;color:var(--ink2);margin:20px 0}
+.intro b{color:var(--white)}
+.intro .t{font:700 12px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.12em;
+  color:var(--yellow);margin-bottom:9px}
+
+.step{background:var(--surf);border:1px solid var(--gotham);border-radius:12px;
+  margin-bottom:11px;overflow:hidden}
+.sh{display:flex;align-items:flex-start;gap:13px;padding:15px 17px 13px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--black);
+  font:700 17px/34px var(--f-disp);text-align:center;letter-spacing:0}
+.sh .tt{flex:1}
+.sh h3{font-size:17px;font-weight:650;margin:4px 0 0;letter-spacing:-.2px;line-height:1.3}
+.sb{padding:0 17px 15px 64px}
+.sb p{margin:9px 0}
+.sb ul{margin:9px 0;padding-left:19px}
+.sb li{margin:6px 0}
+.sb b{color:var(--white)}
+kbd{background:var(--surf3);border:1px solid var(--gotham);border-bottom-width:2px;border-radius:5px;
+  padding:2px 7px;font:600 13px/1.5 var(--f-body);color:var(--yellow);white-space:nowrap;
+  display:inline-block}
+.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--yellow);
+  background:var(--surf2);border:1px solid var(--gotham);border-radius:5px;padding:2px 7px;
+  word-break:break-all}
+.check{background:#0f1a0f;border:1px solid #24421f;border-left:3px solid var(--good);
+  border-radius:8px;padding:11px 14px;font-size:13.5px;color:#cfe8cf;margin:12px 0 2px}
+.check .t{font:700 10px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.13em;
+  color:var(--good);margin-bottom:6px}
+.warn{background:#17150a;border:1px solid #4a4310;border-left:3px solid var(--yellow);
+  border-radius:8px;padding:11px 14px;font-size:13.5px;color:#ece3bd;margin:12px 0 2px}
+.warn .t{font:700 10px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.13em;
+  color:var(--yellow);margin-bottom:6px}
+.warn b{color:var(--yellow)}
+.stop{background:#1a0f0f;border:1px solid #4a2020;border-left:3px solid var(--bad);
+  border-radius:8px;padding:11px 14px;font-size:13.5px;color:#f0d0d0;margin:12px 0 2px}
+.stop .t{font:700 10px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.13em;
+  color:var(--bad);margin-bottom:6px}
+.stop b{color:var(--bad)}
+
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.files span{background:var(--surf2);border:1px solid var(--gotham);border-radius:6px;
+  padding:5px 10px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
+.files span.dir{border-color:#4a4310;color:var(--yellow)}
+
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+table.tb th{font:700 10px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.1em;
+  color:var(--ink3);text-align:left;padding:8px 11px;border-bottom:1px solid var(--gotham)}
+table.tb td{padding:9px 11px;border-bottom:1px solid var(--surf3);vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+table.tb td:first-child{color:var(--bad);font-weight:600;width:34%}
+
+.phase{display:inline-block;font:700 10px/1 var(--f-disp);letter-spacing:.12em;
+  padding:5px 10px;border-radius:999px;background:rgba(253,227,17,.14);color:var(--yellow);
+  margin-bottom:2px}
+.foot{color:var(--stealth);font-size:12.5px;line-height:1.7;margin-top:34px;padding-top:16px;
+  border-top:1px solid var(--surf3)}
+@media (max-width:560px){
+  .sb{padding-left:17px}
+  .hin h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header><div class="hin">
+  <svg width="46" height="16" viewBox="0 0 48 16" aria-hidden="true">
+    <path d="M24 1.5 C15.4 1.5 6.4 3.7 0.8 7.8 L0.8 10.4 L5.4 8.7 L7.7 13.4 L11.7 9.4
+             L15.5 15.2 L19.3 10.3 L24 15.6 L28.7 10.3 L32.5 15.2 L36.3 9.4 L40.3 13.4
+             L42.6 8.7 L47.2 10.4 L47.2 7.8 C41.6 3.7 32.6 1.5 24 1.5 Z" fill="#FDE311"/>
+  </svg>
+  <div><h1>BTM <i>SPLIT</i> — Installation</h1>
+    <div class="sub">Du fichier zip à l'icône sur ton iPhone. Aucune ligne de commande.</div></div>
+</div></header>
+
+<div class="wrap">
+
+<div class="intro">
+  <div class="t">Avant de commencer</div>
+  Compte environ <b>quinze minutes</b>. Tu as besoin de ton Mac, de ton iPhone, et d'un compte GitHub
+  (gratuit, on le crée à l'étape 2 si tu n'en as pas).<br><br>
+  Le principe : on dépose l'app sur un hébergement gratuit pour qu'elle ait une adresse web, puis on
+  l'installe sur l'iPhone depuis cette adresse. <b>C'est cette installation sur l'écran d'accueil qui
+  protège ton historique de séances</b> — un simple signet Safari ne suffit pas, Safari efface les
+  données des sites après sept jours sans visite.<br><br>
+  <b>Ne saute aucune vérification verte.</b> Chacune te dit exactement ce que tu dois voir à l'écran
+  avant de passer à la suite. Si ça ne correspond pas, arrête-toi : le tableau de dépannage à la fin
+  couvre les cinq blocages possibles.
+</div>
+
+<h2><span class="phase">Sur le Mac</span> &nbsp;Étapes 1 <em>à 6</em></h2>
+
+<div class="step">
+  <div class="sh"><div class="num">1</div><div class="tt"><h3>Ouvrir le dossier de l'application</h3></div></div>
+  <div class="sb">
+    <p>Trouve le fichier <span class="path">btm-split-pwa.zip</span> dans tes téléchargements et
+      <b>double-clique dessus</b>. Un dossier <span class="path">btm-split-pwa</span> apparaît à côté.
+      Ouvre-le.</p>
+    <p>Tu dois y voir exactement ceci :</p>
+    <div class="files">
+      <span>index.html</span><span>manifest.webmanifest</span><span>sw.js</span>
+      <span>README.md</span><span>INSTALLATION.html</span><span class="dir">icons</span>
+    </div>
+    <p><b>Laisse cette fenêtre du Finder ouverte</b>, on s'en resert à l'étape 4.</p>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      Cinq fichiers et un dossier <b>icons</b>. Si tu ouvres <b>icons</b>, il contient cinq images PNG.
+      Reviens en arrière ensuite.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">2</div><div class="tt"><h3>Avoir un compte GitHub</h3></div></div>
+  <div class="sb">
+    <p>Va sur <span class="path">github.com</span>. Si tu as déjà un compte, connecte-toi et passe à
+      l'étape 3.</p>
+    <p>Sinon, clique <kbd>Sign up</kbd> et suis l'inscription : e-mail, mot de passe, puis un nom
+      d'utilisateur. <b>Retiens bien ce nom d'utilisateur</b>, il apparaîtra dans l'adresse finale de
+      ton app. GitHub t'envoie un code par e-mail à saisir pour valider.</p>
+    <p>Quand on te propose un abonnement payant, choisis l'offre <b>Free</b>. Tout ce qu'on fait ici
+      est gratuit.</p>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      Tu es connecté : ton avatar apparaît en haut à droite de github.com.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">3</div><div class="tt"><h3>Créer le dépôt qui hébergera l'app</h3></div></div>
+  <div class="sb">
+    <p>En haut à droite, clique le <kbd>+</kbd> à côté de ton avatar, puis <kbd>New repository</kbd>.</p>
+    <p>Sur le formulaire, remplis uniquement ceci :</p>
+    <ul>
+      <li><b>Repository name</b> : tape <span class="path">btm-split</span> — en minuscules, sans espace</li>
+      <li><b>Description</b> : laisse vide</li>
+      <li><b>Public / Private</b> : coche impérativement <kbd>Public</kbd></li>
+      <li><b>Add a README file</b> : laisse décoché</li>
+      <li>Ne touche à rien d'autre</li>
+    </ul>
+    <p>Puis bouton vert <kbd>Create repository</kbd> en bas.</p>
+    <div class="warn"><div class="t">Pourquoi public, obligatoirement</div>
+      L'hébergement gratuit de GitHub ne publie que depuis un dépôt public : en privé, avec un compte
+      gratuit, ta page ne sortirait jamais et tu chercherais pourquoi.
+      <b>Ça n'expose rien de personnel</b> : ce dépôt contient le code de l'application, pas tes séances.
+      Tes entraînements restent sur ton téléphone et ne sont envoyés nulle part.</div>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      Une page presque vide intitulée <b>Quick setup</b>, avec des lignes de commande que
+      l'on va ignorer.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">4</div><div class="tt"><h3>Déposer les fichiers par glisser-déposer</h3></div></div>
+  <div class="sb">
+    <p>Sur cette page <b>Quick setup</b>, repère la phrase
+      « <i>…or upload an existing file</i> » et clique sur le lien
+      <kbd>uploading an existing file</kbd>.</p>
+    <p>Place la fenêtre Safari et la fenêtre du Finder côte à côte. Dans le Finder, à l'intérieur du
+      dossier <span class="path">btm-split-pwa</span>, fais <kbd>Cmd + A</kbd> pour tout sélectionner —
+      les cinq fichiers <b>et</b> le dossier <b>icons</b>.</p>
+    <p><b>Glisse la sélection</b> dans la grande zone pointillée de la page GitHub.</p>
+    <p>Attends que la liste se remplisse. Tu dois voir apparaître les fichiers un par un, dont cinq
+      lignes commençant par <span class="path">icons/</span>. C'est le signe que le dossier d'icônes
+      est bien monté.</p>
+    <p>Descends en bas de page et clique le bouton vert <kbd>Commit changes</kbd>.</p>
+    <div class="stop"><div class="t">L'erreur classique</div>
+      Ne glisse pas le dossier <b>btm-split-pwa</b> lui-même : tes fichiers se retrouveraient rangés un
+      cran trop bas et l'adresse finale serait fausse. Il faut <b>entrer dans le dossier</b> et glisser
+      son contenu.</div>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      La page du dépôt liste maintenant : <b>icons</b>, <b>INSTALLATION.html</b>, <b>README.md</b>,
+      <b>index.html</b>, <b>manifest.webmanifest</b>, <b>sw.js</b>.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">5</div><div class="tt"><h3>Allumer l'hébergement</h3></div></div>
+  <div class="sb">
+    <p>Dans la barre d'onglets du dépôt — <i>Code, Issues, Pull requests…</i> — clique tout à droite sur
+      <kbd>Settings</kbd>.</p>
+    <div class="stop"><div class="t">Attention à ne pas confondre</div>
+      Il s'agit de l'onglet <b>Settings du dépôt</b>, dans la barre horizontale sous le nom
+      <b>btm-split</b>. Pas le « Settings » du menu de ton avatar, en haut à droite.</div>
+    <p>Dans la colonne de gauche, sous la section <b>Code and automation</b>, clique
+      <kbd>Pages</kbd>.</p>
+    <p>Sous <b>Build and deployment</b> :</p>
+    <ul>
+      <li><b>Source</b> : laisse <kbd>Deploy from a branch</kbd></li>
+      <li><b>Branch</b> : dans le premier menu déroulant, choisis <kbd>main</kbd></li>
+      <li>Dans le menu juste à droite, laisse <kbd>/ (root)</kbd></li>
+      <li>Clique <kbd>Save</kbd></li>
+    </ul>
+    <p>Patiente <b>une à trois minutes</b>, puis <b>recharge la page</b> avec <kbd>Cmd + R</kbd>.
+      Recharge encore si rien n'a changé — la première publication est la plus lente.</p>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      Un encadré en haut de la page : <b>« Your site is live at
+      https://ton-pseudo.github.io/btm-split/ »</b>, avec un bouton <b>Visit site</b>.
+      <b>Cette adresse est celle de ton app.</b></div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">6</div><div class="tt"><h3>Vérifier sur le Mac avant de passer au téléphone</h3></div></div>
+  <div class="sb">
+    <p>Clique <kbd>Visit site</kbd>. L'application doit s'ouvrir : fond noir, aile jaune, titre
+      <b>BTM SPLIT</b>, et la séance du jour déjà sélectionnée.</p>
+    <p>Si tu obtiens une page <b>404</b>, ce n'est presque jamais une erreur : la publication n'est pas
+      terminée. Attends deux minutes et recharge.</p>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      L'app s'affiche, et <b>aucun bandeau orange</b> n'apparaît en haut. Tu peux taper une charge dans
+      une case pour vérifier que le tonnage se met à jour — puis clique <b>Vider</b> pour repartir
+      propre.</div>
+  </div>
+</div>
+
+<h2><span class="phase">Sur l'iPhone</span> &nbsp;Étapes 7 <em>à 10</em></h2>
+
+<div class="step">
+  <div class="sh"><div class="num">7</div><div class="tt"><h3>Faire arriver l'adresse sur le téléphone</h3></div></div>
+  <div class="sb">
+    <p>Le plus simple, si les deux appareils ont le même compte iCloud : garde l'app <b>ouverte dans un
+      onglet Safari sur le Mac</b>. Sur l'iPhone, ouvre Safari, touche l'icône des onglets en bas à
+      droite, puis fais défiler tout en bas : l'onglet du Mac apparaît sous <b>Depuis le Mac de…</b>.
+      Touche-le.</p>
+    <p>Sinon, copie l'adresse et envoie-la-toi par Messages, ou mets-la en signet.</p>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      L'app BTM SPLIT s'affiche dans Safari sur l'iPhone.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">8</div><div class="tt"><h3>Laisser l'app se charger complètement</h3></div></div>
+  <div class="sb">
+    <p>Reste <b>dix secondes</b> sur la page sans rien faire, avec du réseau.</p>
+    <p>C'est le moment où l'application copie tout son code dans la mémoire du téléphone. C'est ce qui
+      lui permettra ensuite de démarrer en salle <b>sans aucune connexion</b>. Si tu quittes trop vite,
+      elle fonctionnera quand même, mais il faudra du réseau au premier lancement suivant.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">9</div><div class="tt"><h3>Ajouter l'app à l'écran d'accueil</h3></div></div>
+  <div class="sb">
+    <p>En bas de l'écran, touche le bouton <b>Partager</b> — le carré avec une flèche qui sort vers le
+      haut.</p>
+    <p>Fais défiler le menu vers le bas jusqu'à <kbd>Sur l'écran d'accueil</kbd>.</p>
+    <p>Le nom proposé est <b>BTM Split</b>, garde-le. Touche <kbd>Ajouter</kbd> en haut à droite.</p>
+    <p>L'icône jaune apparaît sur ton écran d'accueil. <b>Ferme maintenant l'onglet Safari</b> et lance
+      désormais l'app uniquement par cette icône.</p>
+    <div class="warn"><div class="t">C'est l'étape qui protège tes données</div>
+      Safari efface les données des sites web après sept jours sans visite. Les applications ajoutées à
+      l'écran d'accueil échappent à cette règle — c'est écrit noir sur blanc dans la documentation
+      WebKit. Un onglet ou un signet, non. <b>Si tu sautes cette étape, tu peux perdre ton historique
+      après une semaine de vacances.</b></div>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      L'app se lance en <b>plein écran, sans barre d'adresse Safari</b>. Et <b>aucun bandeau orange</b>
+      en haut. Ces deux signes ensemble veulent dire que la sauvegarde automatique est active.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="sh"><div class="num">10</div><div class="tt"><h3>Tester le mode salle de sport</h3></div></div>
+  <div class="sb">
+    <p>C'est le test qui compte vraiment. Fais-le maintenant, chez toi, pas au moment où tu en auras
+      besoin.</p>
+    <ul>
+      <li>Ouvre l'app, saisis une charge et des répétitions sur un exercice</li>
+      <li>Touche <b>Terminer</b> pour enregistrer la séance</li>
+      <li>Active le <b>mode Avion</b> dans le centre de contrôle</li>
+      <li>Ferme complètement l'app, puis relance-la par son icône</li>
+    </ul>
+    <div class="check"><div class="t">Ce que tu dois voir</div>
+      L'app démarre normalement sans réseau, et ta séance est bien dans l'onglet <b>Historique</b>.
+      À partir de là, tu peux t'entraîner dans n'importe quel sous-sol sans signal.<br><br>
+      Désactive le mode Avion, et va supprimer cette séance de test depuis l'onglet Historique.</div>
+  </div>
+</div>
+
+<h2>Si quelque chose <em>ne va pas</em></h2>
+
+<table class="tb">
+  <tr><th>Ce que tu vois</th><th>Ce qui se passe et quoi faire</th></tr>
+  <tr>
+    <td>Page 404 à l'étape 6</td>
+    <td>Presque toujours de la patience à avoir : la première publication prend jusqu'à dix minutes.
+      Attends et recharge. Si ça persiste après un quart d'heure, retourne dans <b>Settings → Pages</b>
+      et vérifie que la branche est bien <b>main</b> et le dossier <b>/ (root)</b>.</td>
+  </tr>
+  <tr>
+    <td>Pas de menu « Pages » dans Settings</td>
+    <td>Ton dépôt est en privé. Va dans <b>Settings</b>, tout en bas dans la zone rouge
+      <b>Danger Zone</b>, clique <b>Change visibility</b> et passe-le en <b>Public</b>.</td>
+  </tr>
+  <tr>
+    <td>L'app s'affiche mais toute blanche, sans mise en forme</td>
+    <td>Les fichiers ont été déposés un cran trop bas. Sur la page du dépôt, si tu vois un dossier
+      <b>btm-split-pwa</b> au lieu de <b>index.html</b> directement, c'est ça. Ouvre ce dossier, puis
+      reprends l'étape 4 en glissant bien le <b>contenu</b> et non le dossier.</td>
+  </tr>
+  <tr>
+    <td>Un bandeau orange en haut de l'app</td>
+    <td>La sauvegarde automatique n'est pas active — souvent parce que l'app a été ouverte depuis un
+      fichier local et non depuis son adresse web. Ne saisis pas de séance dans cet état.
+      Relance par l'icône de l'écran d'accueil.</td>
+  </tr>
+  <tr>
+    <td>Icône grise ou blanche sur l'écran d'accueil</td>
+    <td>Le dossier <b>icons</b> n'est pas monté à l'étape 4. Sur GitHub, vérifie qu'un dossier
+      <b>icons</b> contenant cinq images figure bien à la racine. Ajoute-le si besoin
+      (<b>Add file → Upload files</b>), puis supprime l'icône du téléphone et refais l'étape 9.</td>
+  </tr>
+</table>
+
+<h2>Une fois <em>installée</em></h2>
+
+<div class="intro">
+  <div class="t">Trois choses à savoir</div>
+  <b>L'iPhone est ta source de vérité.</b> Tes séances vivent dans le téléphone, uniquement. iCloud ne
+  synchronise pas les données des sites web — Mac et iPhone auront deux historiques séparés. Ce n'est
+  pas un défaut à corriger, c'est ainsi qu'aucune de tes données ne circule.<br><br>
+  <b>Sauvegarde une fois par mois.</b> Bouton <b>Sauv.</b> en haut de l'app : il produit un fichier
+  JSON complet — programme, bibliothèque et historique. Enregistre-le dans iCloud Drive. Le bouton
+  <b>Rest.</b> le réinjecte, et la fusion se fait par séance : réimporter deux fois le même fichier ne
+  crée aucun doublon.<br><br>
+  <b>Rien ne dépend de moi.</b> L'app ne contacte aucun serveur, ne contient aucune police ni
+  bibliothèque téléchargée. Une fois installée, elle fonctionne indéfiniment, même si ce dépôt GitHub
+  disparaît.
+</div>
+
+<div class="foot">
+  BTM SPLIT v2.1.0 · Guide d'installation · Toutes les étapes ont été testées : service worker,
+  fonctionnement hors-ligne serveur coupé, persistance des données après rechargement.
+</div>
+
+</div>
+</body>
+</html>
